@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "480491a0e50b61422bfe",
+  "position": {
+    "x": 101.1824131256337,
+    "y": 185.75278827541709,
+    "z": 0,
+    "height": 347.34261222232465,
+    "width": 717.338003502627,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tableau1"
+                    }
+                  },
+                  "Property": "Date entretien"
+                }
+              },
+              "queryRef": "Tableau1.Date entretien",
+              "nativeQueryRef": "Date entretien"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tableau1"
+                    }
+                  },
+                  "Property": "Localisation"
+                }
+              },
+              "queryRef": "Tableau1.Localisation",
+              "nativeQueryRef": "Localisation"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tableau1"
+                    }
+                  },
+                  "Property": "Secteur"
+                }
+              },
+              "queryRef": "Tableau1.Secteur",
+              "nativeQueryRef": "Secteur"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tableau1"
+                    }
+                  },
+                  "Property": "Colonne1"
+                }
+              },
+              "queryRef": "Tableau1.Colonne1",
+              "nativeQueryRef": "Colonne1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tableau1"
+                    }
+                  },
+                  "Property": "Stack technique"
+                }
+              },
+              "queryRef": "Tableau1.Stack technique",
+              "nativeQueryRef": "Stack technique"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

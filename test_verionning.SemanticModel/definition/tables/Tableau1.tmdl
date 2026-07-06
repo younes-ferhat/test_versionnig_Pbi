@@ -1,0 +1,127 @@
+table Tableau1
+	lineageTag: 18c05199-2a78-4386-a84c-51f0f042014a
+
+	column Colonne1
+		dataType: string
+		lineageTag: 6d2b5736-b443-4041-be3a-5fee87336f67
+		summarizeBy: none
+		sourceColumn: Colonne1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Secteur
+		dataType: string
+		lineageTag: c79d675b-4eb1-4a6c-aa0e-77a60bc6c707
+		summarizeBy: none
+		sourceColumn: Secteur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Localisation
+		dataType: string
+		lineageTag: 1f5b64aa-848f-46af-a562-dc681a0dfa81
+		summarizeBy: none
+		sourceColumn: Localisation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site web'
+		dataType: string
+		lineageTag: 3fb46546-9b29-43d3-aa9a-64c6f8da223f
+		summarizeBy: none
+		sourceColumn: Site web
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LinkedIn recruteur'
+		dataType: string
+		lineageTag: ddca47f8-0521-47d9-b47f-e0e817581605
+		summarizeBy: none
+		sourceColumn: LinkedIn recruteur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: 5edb829d-6c01-4a48-be6e-38a5fe68d88c
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date 1er message'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 58431d03-e808-4a63-9c6c-8b01a2ffae4a
+		summarizeBy: none
+		sourceColumn: Date 1er message
+
+		variation Variation
+			isDefault
+			relationship: 9b9b0114-8ae1-4d88-881c-d642dbbe24f3
+			defaultHierarchy: LocalDateTable_7e678945-7daf-42d9-bd61-67773209e1f2.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Statut
+		dataType: string
+		lineageTag: 5cec9c04-568b-467f-89f1-2747b86f649d
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date relance'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7f370179-1362-4f50-8284-0593bf976a21
+		summarizeBy: none
+		sourceColumn: Date relance
+
+		variation Variation
+			isDefault
+			relationship: d0b82dff-3bda-48ef-9b1a-1b9d85b9c80c
+			defaultHierarchy: LocalDateTable_6ef35f35-8d8a-4bd3-b759-eb392f49373b.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Date réponse'
+		dataType: string
+		lineageTag: d2bd10f9-1cdb-456b-816a-7651bc537eaa
+		summarizeBy: none
+		sourceColumn: Date réponse
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date entretien'
+		dataType: string
+		lineageTag: 583065f6-5401-49c3-ae83-79d2d5682b1a
+		summarizeBy: none
+		sourceColumn: Date entretien
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stack technique'
+		dataType: string
+		lineageTag: 60dd6422-416f-41d4-84b6-5a9fc3cd073e
+		summarizeBy: none
+		sourceColumn: Stack technique
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tableau1 = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\youne\Documents\excel_stage.xlsx"), null, true),
+				    Tableau1_Table = Source{[Item="Tableau1",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(Tableau1_Table,{{"Colonne1", type text}, {"Secteur", type text}, {"Localisation", type text}, {"Site web", type text}, {"LinkedIn recruteur", type text}, {"Email", type any}, {"Date 1er message", type date}, {"Statut", type text}, {"Date relance", type date}, {"Date réponse", type any}, {"Date entretien", type any}, {"Stack technique", type any}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

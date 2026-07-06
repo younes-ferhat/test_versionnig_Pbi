@@ -1,0 +1,21 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Tableau1"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Tableau1
+ref table DateTableTemplate_fa1d29b0-cb58-4d6c-822c-095b4b4d6bb6
+ref table LocalDateTable_7e678945-7daf-42d9-bd61-67773209e1f2
+ref table LocalDateTable_6ef35f35-8d8a-4bd3-b759-eb392f49373b
+
+ref cultureInfo fr-FR
+

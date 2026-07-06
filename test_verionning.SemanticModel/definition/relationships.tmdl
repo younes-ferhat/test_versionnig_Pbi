@@ -1,0 +1,10 @@
+relationship 9b9b0114-8ae1-4d88-881c-d642dbbe24f3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tableau1.'Date 1er message'
+	toColumn: LocalDateTable_7e678945-7daf-42d9-bd61-67773209e1f2.Date
+
+relationship d0b82dff-3bda-48ef-9b1a-1b9d85b9c80c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tableau1.'Date relance'
+	toColumn: LocalDateTable_6ef35f35-8d8a-4bd3-b759-eb392f49373b.Date
+
